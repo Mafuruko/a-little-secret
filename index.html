@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do you love Naufy?</title>
+<meta name="theme-color" content="#f5eee4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28V6l7 6h10l7-6v22z' fill='%2316120f'/%3E%3Ccircle cx='11' cy='19' r='2.6' fill='%23f6c13a'/%3E%3Ccircle cx='21' cy='19' r='2.6' fill='%23f6c13a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Icon sprite (paw, heart, speaker) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-paw" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="21" rx="7.5" ry="6"/>
+      <ellipse cx="6.5" cy="13" rx="3" ry="4" transform="rotate(-18 6.5 13)"/>
+      <ellipse cx="12.5" cy="7.5" rx="3" ry="4.2"/>
+      <ellipse cx="19.5" cy="7.5" rx="3" ry="4.2"/>
+      <ellipse cx="25.5" cy="13" rx="3" ry="4" transform="rotate(18 25.5 13)"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#stage">Skip to content</a>
+
+<audio id="backgroundMusic" src="assets/background-loop.m4a" preload="auto" loop></audio>
+<button type="button" id="soundToggle" class="icon-btn" aria-pressed="true" aria-label="Sound on (click to mute)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16.2 8.6a5 5 0 010 6.8M18.8 6a8.6 8.6 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+<main id="stage" tabindex="-1">
+
+  <!-- INTRO -->
+  <section class="view" id="intro" aria-labelledby="introTitle">
+    <h1 class="live-text" id="introTitle" tabindex="-1">A hello from Soot</h1>
+    <p class="intro-hint" id="introHint" hidden>Click to Continue</p>
+  </section>
+
+  <!-- HOME -->
+  <section class="view" id="home" aria-labelledby="homeTitle" hidden>
+    <h1 id="homeTitle" tabindex="-1" data-text="home.question">Do you love Naufy?</h1>
+    <div class="answers">
+      <button type="button" id="answerYes">Yes</button>
+      <button type="button" id="answerNo">No</button>
+    </div>
+  </section>
+
+  <!-- FIRST DATE -->
+  <section class="view" id="story" aria-labelledby="storyTitle" hidden>
+    <div class="first-date">
+      <header class="first-date-copy">
+        <p class="first-date-date"><time datetime="2026-11-13">13 November 2026</time></p>
+        <h2 id="storyTitle" tabindex="-1"><em>One month</em> since our <span>first date.</span></h2>
+        <p class="lead" data-text="story.message"></p>
+      </header>
+      <div class="keepsake">
+        <button type="button" class="photo-box" id="photoBox" aria-expanded="false" aria-controls="photoPrints">
+          <span class="photo-box-lid">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+            <span>Open the photo box</span>
+          </span>
+        </button>
+        <div id="photoPrints" hidden>
+          <p class="photo-instruction">Turn the photos over.</p>
+          <div class="date-prints" id="datePrints"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <button class="text-action chapter-back" type="button" data-go="home">Back to your yes</button>
+      <button class="text-action chapter-next" type="button" data-go="reasons">Reasons I love you</button>
+    </nav>
+  </section>
+
+  <!-- REASONS -->
+  <section class="view" id="reasons" aria-labelledby="reasonTitle" hidden>
+    <div class="reason-chapter">
+      <h2 id="reasonTitle" tabindex="-1">Reasons I love you</h2>
+      <div class="reason-sentence">
+        <span class="reason-prompt" id="reasonPrompt">Daffa is</span>
+        <button type="button" class="reason-note" id="reasonNote" aria-label="Flip to the next reason" aria-describedby="reasonPrompt reasonText">
+          <span class="reason-note-stack">
+            <span class="reason-note-face reason-note-next" aria-hidden="true"></span>
+            <span class="reason-note-page">
+              <span class="reason-note-face" id="reasonText"></span>
+              <span class="reason-note-face reason-note-underside" aria-hidden="true"></span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <span class="live-text" id="reasonAnnouncement" role="status"></span>
+      <button type="button" class="text-action reason-all-button" id="showReasons" aria-haspopup="dialog" aria-controls="allReasons">Want to read all 500 reasons?</button>
+    </div>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <button class="text-action chapter-back" type="button" data-go="story">Back to our first date</button>
+      <button class="text-action chapter-next" type="button" data-go="memories">The moments I kept</button>
+    </nav>
+    <dialog class="reason-book" id="allReasons" aria-labelledby="reasonBookTitle">
+      <header class="reason-book-head">
+        <h3 id="reasonBookTitle">Daffa is…</h3>
+        <form method="dialog"><button type="submit" class="paper-close" autofocus>Close</button></form>
+      </header>
+      <div class="reason-book-scroll" tabindex="0" role="region" aria-label="All reasons">
+        <ol class="reason-list" id="reasonList"></ol>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- OUR MEMORIES -->
+  <section class="view" id="memories" aria-labelledby="memTitle" hidden>
+    <header class="view-head">
+      <h2 id="memTitle" tabindex="-1" data-text="memories.title"></h2>
+      <p class="lead" data-text="memories.intro"></p>
+    </header>
+    <div class="scrap" id="scrap"></div>
+    <button type="button" class="print-secret" id="secretPrint" aria-label="A tiny paw print">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-paw"/></svg>
+    </button>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <button class="text-action chapter-back" type="button" data-go="reasons">Back to all the reasons</button>
+      <button class="text-action chapter-next" type="button" data-go="letters">A few more letters</button>
+    </nav>
+  </section>
+
+  <!-- LETTERS -->
+  <section class="view" id="letters" aria-labelledby="letterTitle" hidden>
+    <header class="view-head">
+      <h2 id="letterTitle" tabindex="-1" data-text="letters.title"></h2>
+      <p class="lead" data-text="letters.intro"></p>
+    </header>
+    <div class="letters" id="letterGrid"></div>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <button class="text-action chapter-back" type="button" data-go="memories">Back to our memories</button>
+      <button class="text-action chapter-next" type="button" data-go="surprise">One last thing</button>
+    </nav>
+  </section>
+
+  <!-- SURPRISE -->
+  <section class="view" id="surprise" aria-labelledby="surpriseTitle" hidden>
+    <header class="view-head">
+      <h2 id="surpriseTitle" tabindex="-1" data-text="surprise.title"></h2>
+      <p class="lead" data-text="surprise.intro"></p>
+    </header>
+    <div class="play">
+      <p class="play-hint" data-text="surprise.hint"></p>
+      <div class="meter" id="meter" role="img" aria-label="Catches"></div>
+      <p class="tiny" id="meterText" aria-live="polite"></p>
+      <button class="text-action" type="button" id="laserPlay">Hold the laser still</button>
+    </div>
+    <article class="reveal" id="reveal" hidden></article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <button class="text-action chapter-back" type="button" data-go="letters">Back to the love notes</button>
+      <button class="text-action chapter-next" type="button" data-go="intro">Read it all again</button>
+    </nav>
+  </section>
+
+</main>
+
+<!-- Letter / secret paper -->
+<div class="modal" id="paper" role="dialog" aria-modal="true" aria-labelledby="paperTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="paper">
+    <h3 id="paperTitle"></h3>
+    <div id="paperBody"></div>
+    <p class="sign" id="paperSign"></p>
+    <div class="paper-actions">
+      <button type="button" class="paper-close" id="paperClose" data-close>Fold it back up</button>
+    </div>
+  </article>
+</div>
+
+<!-- Layers -->
+<div id="prints" aria-hidden="true"></div>
+<div id="decor" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="laser" aria-hidden="true"></div>
+<button type="button" class="sr-only" id="petBtn">Pet the cat</button>
+
+<!-- THE CAT ------------------------------------------------------------
+     Every part has an id so script.js can move it independently:
+     tail, head, earL/earR, eyes (iris, pupil, lid), nose, whiskers, paws. -->
+<div id="catWrap">
+  <div id="bubble">
+    <span id="bubbleText" role="status" aria-live="polite" aria-atomic="true"></span>
+    <button class="bubble-next" type="button" id="introNext" aria-label="Next line from Soot" hidden></button>
+  </div>
+  <svg id="catSvg" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="clipEye"><ellipse cx="0" cy="0" rx="32" ry="34"/></clipPath>
+    </defs>
+    <g id="cat">
+      <!-- tail (path is animated by script.js) -->
+      <path id="tail" d="M338 335C384 308 398 262 390 216C386 190 366 178 354 190" fill="none" stroke="#16120f" stroke-width="26" stroke-linecap="round"/>
+
+      <g id="head">
+        <!-- ears -->
+        <g id="earL">
+          <path d="M96 168C82 112 90 62 112 38C130 30 172 68 208 114Z" fill="#16120f"/>
+          <path d="M108 150C102 112 106 82 116 64C136 76 162 98 184 120Z" fill="#7b4a3d" opacity=".75"/>
+        </g>
+        <g id="earR">
+          <g transform="translate(400 0) scale(-1 1)">
+            <path d="M96 168C82 112 90 62 112 38C130 30 172 68 208 114Z" fill="#16120f"/>
+            <path d="M108 150C102 112 106 82 116 64C136 76 162 98 184 120Z" fill="#7b4a3d" opacity=".75"/>
+          </g>
+        </g>
+        <!-- face + fur tufts -->
+        <path d="M76 238C64 172 100 116 200 110C300 116 336 172 324 238C322 282 310 322 290 334L110 334C90 322 78 282 76 238Z" fill="#16120f"/>
+        <path d="M82 208L58 214L76 224L56 236L80 242Z" fill="#16120f"/>
+        <path d="M318 208L342 214L324 224L344 236L320 242Z" fill="#16120f"/>
+        <path d="M168 114L174 98L186 111L198 94L210 111L222 98L228 114Z" fill="#16120f"/>
+
+        <!-- eyes -->
+        <g transform="translate(150 192)">
+          <g id="ballL" clip-path="url(#clipEye)">
+            <ellipse id="irisL" rx="42" ry="44" fill="#f6c13a"/>
+            <g id="pupilL">
+              <ellipse id="pshapeL" rx="9" ry="23" fill="#0c0a08"/>
+              <circle cx="-9" cy="-12" r="5.5" fill="#fff9e8"/>
+              <circle cx="-2" cy="-3" r="2.4" fill="#fff9e8"/>
+            </g>
+            <ellipse cx="0" cy="-30" rx="40" ry="16" fill="#c98a17" opacity=".45"/>
+            <rect id="lidL" x="-44" y="-46" width="88" height="0" fill="#16120f"/>
+          </g>
+          <path id="lineL" d="M-24 2Q0 14 24 2" fill="none" stroke="#4b3f36" stroke-width="4" stroke-linecap="round" opacity="0"/>
+          <path id="happyL" d="M-24 10Q0 -20 24 10" fill="none" stroke="#f6c13a" stroke-width="7" stroke-linecap="round" opacity="0"/>
+        </g>
+        <g transform="translate(250 192)">
+          <g id="ballR" clip-path="url(#clipEye)">
+            <ellipse id="irisR" rx="42" ry="44" fill="#f6c13a"/>
+            <g id="pupilR">
+              <ellipse id="pshapeR" rx="9" ry="23" fill="#0c0a08"/>
+              <circle cx="-9" cy="-12" r="5.5" fill="#fff9e8"/>
+              <circle cx="-2" cy="-3" r="2.4" fill="#fff9e8"/>
+            </g>
+            <ellipse cx="0" cy="-30" rx="40" ry="16" fill="#c98a17" opacity=".45"/>
+            <rect id="lidR" x="-44" y="-46" width="88" height="0" fill="#16120f"/>
+          </g>
+          <path id="lineR" d="M-24 2Q0 14 24 2" fill="none" stroke="#4b3f36" stroke-width="4" stroke-linecap="round" opacity="0"/>
+          <path id="happyR" d="M-24 10Q0 -20 24 10" fill="none" stroke="#f6c13a" stroke-width="7" stroke-linecap="round" opacity="0"/>
+        </g>
+
+        <!-- cheeks, nose, mouth -->
+        <ellipse id="blushL" cx="104" cy="230" rx="17" ry="9" fill="#c6705f" opacity="0"/>
+        <ellipse id="blushR" cx="296" cy="230" rx="17" ry="9" fill="#c6705f" opacity="0"/>
+        <path d="M187 222Q200 214 213 222Q207 236 200 238Q193 236 187 222Z" fill="#b9776b"/>
+        <path d="M193 221Q200 218 205 221" fill="none" stroke="#e6b3a6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <path id="catSmile" d="M200 238V246M200 246Q187 258 174 250M200 246Q213 258 226 250" fill="none" stroke="#54463c" stroke-width="2.6" stroke-linecap="round"/>
+        <g id="catSadFace" fill="none" stroke-linecap="round" opacity="0">
+          <path d="M116 170Q136 165 154 146M246 146Q264 165 284 170" stroke="#a5846f" stroke-width="5"/>
+          <path d="M200 238V249M179 263Q200 237 221 263" stroke="#b58e79" stroke-width="4"/>
+          <g class="cat-tears" fill="#a6dcec" stroke="#e0f7ff" stroke-width="1.7">
+            <path d="M125 213C123 222 116 230 116 236a9 9 0 0 0 18 0c0-6-7-14-9-23Z"/>
+            <path d="M274 215c-2 8-7 13-7 18a7 7 0 0 0 14 0c0-5-5-10-7-18Z"/>
+          </g>
+        </g>
+        <g id="yawnG" transform="translate(200 248) scale(1 0.001)">
+          <ellipse cx="0" cy="18" rx="19" ry="18" fill="#74342f"/>
+          <ellipse cx="0" cy="28" rx="11" ry="8" fill="#c97b78"/>
+        </g>
+
+        <!-- whiskers -->
+        <g id="whiskL" stroke="#b3a07f" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".9">
+          <path d="M140 236L58 222"/><path d="M140 244L50 246"/><path d="M142 252L62 270"/>
+        </g>
+        <g id="whiskR" stroke="#b3a07f" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".9">
+          <path d="M260 236L342 222"/><path d="M260 244L350 246"/><path d="M258 252L338 270"/>
+        </g>
+
+        <!-- touch zones (invisible) -->
+        <ellipse id="petZone" cx="200" cy="205" rx="120" ry="100" fill="transparent"/>
+        <circle id="noseZone" cx="200" cy="228" r="17" fill="transparent"/>
+      </g>
+
+      <!-- paws (arm line + toes + paw pad) -->
+      <g id="pawL" class="paw">
+        <line class="arm" x1="96" y1="360" x2="116" y2="272" stroke="#16120f" stroke-width="58" stroke-linecap="round"/>
+        <g class="tip">
+          <g class="toes" stroke="#3b312b" stroke-width="2.6" stroke-linecap="round"><path d="M-11 -20V-11M0 -23V-12M11 -20V-11"/></g>
+          <g class="pad" fill="#b9776b" opacity="0">
+            <ellipse cx="0" cy="7" rx="12.5" ry="10"/>
+            <circle cx="-14" cy="-9" r="4.8"/><circle cx="-5" cy="-18" r="4.8"/><circle cx="5" cy="-18" r="4.8"/><circle cx="14" cy="-9" r="4.8"/>
+          </g>
+        </g>
+      </g>
+      <g id="pawR" class="paw">
+        <line class="arm" x1="304" y1="360" x2="284" y2="272" stroke="#16120f" stroke-width="58" stroke-linecap="round"/>
+        <g class="tip">
+          <g class="toes" stroke="#3b312b" stroke-width="2.6" stroke-linecap="round"><path d="M-11 -20V-11M0 -23V-12M11 -20V-11"/></g>
+          <g class="pad" fill="#b9776b" opacity="0">
+            <ellipse cx="0" cy="7" rx="12.5" ry="10"/>
+            <circle cx="-14" cy="-9" r="4.8"/><circle cx="-5" cy="-18" r="4.8"/><circle cx="5" cy="-18" r="4.8"/><circle cx="14" cy="-9" r="4.8"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script src="reasons.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
