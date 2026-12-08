@@ -21,6 +21,12 @@
    Photos: set  photo: "assets/yourfile.jpg"  on a memory. Leave it out to
    show the caption as a scrapbook note.
    ========================================================================== */
+const DATE_PHOTOS = [
+  { photo: "assets/1st date.jpeg", alt: "Our first-date mirror selfie", position: "center top", caption: "10/10 First Date" },
+  { photo: "assets/hold-hands.jpeg", alt: "Holding hands and painting fingernails black", caption: "First time holding hands!" },
+  { photo: "assets/2nd-date.jpeg", alt: "Our second-date mirror selfie with two peace signs", position: "center 30%", caption: "2nd date was even more fun!" },
+];
+
 const CONTENT = {
   him: "my love",                 // ✎ his name or nickname
   from: "Me",                     // ✎ how you sign things
@@ -57,24 +63,38 @@ const CONTENT = {
   story: {
     message: "Do you still remember? You made me so happy that day. I finally got to hangout with you. Someone i had a crush for so long.",
     // Replace these paths and alt descriptions with your own first-date photos.
-    photos: [
-      { photo: "assets/1st date.jpeg", alt: "Our first-date mirror selfie", position: "center top", caption: "10/10 First Date" },
-      { photo: "assets/hold-hands.jpeg", alt: "Holding hands and painting fingernails black", caption: "First time holding hands!" },
-      { photo: "assets/2nd-date.jpeg", alt: "Our second-date mirror selfie with two peace signs", position: "center 30%", caption: "2nd date was even more fun!" },
-    ],
+    photos: DATE_PHOTOS,
   },
 
   memories: {
-    title: "The moments I kept",
-    intro: "Some days I can still picture with my eyes closed.",
+    title: "The moments kept",
+    intro: "They’re all so meaningful to me, and I cherish every single one of them.",
+    // Each envelope can hold an array of photos with photo, alt, and optional caption/position.
     items: [
-      { caption: "Golden hour, you laughing", date: "summer" },
-      { caption: "The café with the wobbly table", date: "a rainy Sunday" },
-      { caption: "Walking home too late", date: "autumn" },
-      { caption: "You picked these (badly, lovingly)", date: "spring" },
-      { caption: "The cat who got between us", date: "always" },
-      { caption: "Us, mostly", date: "today" },
-      // { photo: "assets/us1.jpg", alt: "Us at the beach", caption: "the beach", date: "June 2025" },
+      { title: "Our first date", date: "13 November 2026", photos: DATE_PHOTOS.slice(0, 2), paragraphs: [
+        "I’d liked you for so long. Finally getting to spend time with you in person made me so happy.",
+        "I keep coming back to the photo of our hands. Holding yours for the first time is one of my favorite parts of that day.",
+      ] },
+      { title: "The second date", photos: DATE_PHOTOS.slice(2), paragraphs: [
+        "I’m so glad there was a second date. I was already looking forward to seeing you again.",
+        "I love this photo of us. Both of us making peace signs felt like a good reason to keep it.",
+      ] },
+      { title: "Golden hour, you laughing", photos: [], paragraphs: [
+        "I love the little moments when I look over and catch you laughing.",
+        "If I could keep one thing from a moment like that, it would be the sound, too.",
+      ] },
+      { title: "The café with the wobbly table", photos: [], paragraphs: [
+        "I like sitting across from you and getting a little too carried away with the conversation.",
+        "One of my favorite things about spending time with you is how quickly I forget to check the clock.",
+      ] },
+      { title: "Walking home too late", photos: [], paragraphs: [
+        "There’s a part of me that always wants a few more minutes with you.",
+        "I like the quieter parts of being together, too. Even a walk feels worth keeping.",
+      ] },
+      { title: "Us, mostly", photos: [], paragraphs: [
+        "I want to save the little things about us. The smiles, the tangents, the times one of us says goodbye and then keeps talking.",
+        "And there’s room for more. I’m already looking forward to the next memory.",
+      ] },
     ],
   },
 
@@ -107,8 +127,12 @@ const CONTENT = {
 
   secretPrint: {
     title: "You found the secret paw print!",
-    paragraphs: ["Only the nosiest cats (and the most curious boyfriends) find this one.", "Secret number one: every time I see a black cat, I think of you.", "Secret number two: you can ask me for anything. Even the last bite."],
-    sign: "{from}",
+    paragraphs: [
+      "Only the nosiest cats (and the most curious boyfriends) find this one.",
+      "Fun fact: every time I see a black cat, I think of you.",
+      "Huh? Actually, I think I just think of you every time.",
+    ],
+    sign: "(˶˃ ᵕ ˂˶)",
   },
 
   catSays: {
@@ -935,7 +959,9 @@ const Cat = (() => {
     const t0 = performance.now();
     nextBlink = t0 + 3000; nextEar = t0 + 6000; nextYawn = t0 + 40000;
     const size = () => { rect = svg.getBoundingClientRect(); document.documentElement.style.setProperty('--cat-h', Math.round(rect.height * 0.9) + 'px'); };
-    size(); addEventListener('resize', size);
+    size();
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(svg);
+    else addEventListener('resize', size);
     setInterval(schedule, 400);
   }
 
@@ -1004,7 +1030,7 @@ const Decor = (() => {
    ========================================================================== */
 const Paper = (() => {
   const modal = $('#paper'), titleEl = $('#paperTitle'), body = $('#paperBody'), signEl = $('#paperSign');
-  const dismiss = $('#paperClose');
+  const dismiss = $('#paperClose'), paperScroll = $('.paper-scroll', modal);
   const background = [$('#stage'), $('.skip'), $('#soundToggle'), $('#petBtn'), $('#catWrap')];
   let opener = null, after = null;
   const isOpen = () => !modal.hidden;
@@ -1016,7 +1042,7 @@ const Paper = (() => {
     body.replaceChildren(...paragraphs.map((p) => h('p', { text: fmt(p) })));
     signEl.textContent = fmt(sign);
     modal.hidden = false;
-    $('.paper', modal).scrollTop = 0;
+    paperScroll.scrollTop = 0;
     background.forEach((el) => { el.inert = true; });
     dismiss.focus({ preventScroll: true });
     return true;
@@ -1034,7 +1060,10 @@ const Paper = (() => {
   addEventListener('keydown', (e) => {
     if (!isOpen()) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); }
-    if (e.key === 'Tab') { e.preventDefault(); dismiss.focus(); }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      (document.activeElement === dismiss ? paperScroll : dismiss).focus();
+    }
   });
   return { show, close, isOpen };
 })();
@@ -1056,12 +1085,15 @@ function showView(id, initial = false, entryTransform = 'translateY(10px)') {
     view.getAnimations().forEach((animation) => animation.cancel());
     view.hidden = view !== next;
   }
+  if (id !== 'memories' && $('#momentDialog').open) $('#momentDialog').close();
+  if (id !== 'reasons' && $('#allReasons').open) $('#allReasons').close();
   Reasons.sync();
   Cat.setSection(id);
   if (id === 'intro') Intro.start();
   else Intro.stop();
   if (id === 'surprise') Game.refresh();
   if (initial) return;
+  $('#stage').scrollTop = 0;
   window.scrollTo(0, 0);
   $('h1, h2', next).focus({ preventScroll: true });
   if (!REDUCED) next.animate([{ opacity: 0, transform: entryTransform }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out' });
@@ -1272,23 +1304,146 @@ function renderFirstDate() {
     box.hidden = true;
     animations.forEach((animation) => animation.cancel());
     prints.inert = false;
-    if (current === 'story') grid.firstElementChild?.focus({ preventScroll: true });
+    if (current === 'story') {
+      const first = grid.firstElementChild;
+      first?.focus({ preventScroll: true });
+      const stage = $('#stage');
+      if (stage.scrollHeight > stage.clientHeight) first?.scrollIntoView({ block: 'nearest' });
+    }
   });
 }
 
 /* ----- section: Memories ----- */
 function renderMemories() {
-  const box = $('#scrap');
-  CONTENT.memories.items.forEach((memory, i) => {
-    const figure = h('figure', { class: memory.photo ? 'memory has-photo' : 'memory' });
-    if (memory.photo) {
-      figure.append(h('img', { src: memory.photo, alt: fmt(memory.alt || memory.caption), loading: 'lazy' }));
+  const box = $('#scrap'), dialog = $('#momentDialog'), print = $('#momentPhoto');
+  const controls = $('#momentPhotoNav'), count = $('#momentPhotoCount');
+  const contents = $('.moment-contents', dialog);
+  const bar = $('.moment-dialog-bar', dialog), closeButton = $('button', bar);
+  let photos = [], index = 0, opening = false, touchStart, opener, backdropPressed = false;
+  let closeTap;
+
+  async function closeMoment(event) {
+    event.preventDefault();
+    if (!dialog.open || dialog.classList.contains('closing')) return;
+    if (!REDUCED) {
+      dialog.classList.add('closing');
+      await Promise.allSettled(contents.getAnimations().map((animation) => animation.finished));
     }
-    figure.append(h('figcaption', {},
-      h('span', { class: 'date', text: fmt(memory.date || '') }),
-      h('span', { class: 'memory-caption', text: fmt(memory.caption) })));
-    figure.addEventListener('pointerenter', () => Cat.curious(i % 2 ? 1 : -1));
-    box.append(figure);
+    if (dialog.open) dialog.close();
+  }
+
+  bar.addEventListener('submit', closeMoment);
+  // A photo swipe can suppress the next synthesized click on touchscreens.
+  closeButton.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      closeTap = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  });
+  closeButton.addEventListener('pointercancel', () => { closeTap = null; });
+  closeButton.addEventListener('pointerup', (event) => {
+    if (closeTap?.id !== event.pointerId) return;
+    const { x, y } = closeTap;
+    closeTap = null;
+    if (Math.hypot(event.clientX - x, event.clientY - y) <= 12 &&
+        closeButton.contains(document.elementFromPoint(event.clientX, event.clientY))) closeMoment(event);
+  });
+  dialog.addEventListener('cancel', closeMoment);
+  function onBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const bounds = dialog.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom;
+  }
+  dialog.addEventListener('pointerdown', (event) => {
+    backdropPressed = event.button === 0 && onBackdrop(event);
+  });
+  dialog.addEventListener('pointercancel', () => { backdropPressed = false; });
+  dialog.addEventListener('click', (event) => {
+    const shouldClose = backdropPressed && onBackdrop(event);
+    backdropPressed = false;
+    if (shouldClose) closeMoment(event);
+  });
+  dialog.addEventListener('close', () => {
+    dialog.classList.remove('closing');
+    backdropPressed = false;
+    if (current === 'memories' && !dialog.open) opener?.focus({ preventScroll: true });
+  });
+
+  function renderPhoto(direction = 0) {
+    const picture = photos[index];
+    print.getAnimations().forEach((animation) => animation.cancel());
+    if (picture) {
+      const img = h('img', { src: picture.photo, alt: fmt(picture.alt || picture.caption || '') });
+      if (picture.position) img.style.objectPosition = picture.position;
+      print.replaceChildren(img, picture.caption && h('figcaption', { text: fmt(picture.caption) }));
+    } else {
+      print.replaceChildren(h('div', { class: 'moment-photo-placeholder' }, svgIcon('i-heart'), 'A photo to add'));
+    }
+    controls.hidden = photos.length < 2;
+    count.textContent = picture ? `${index + 1} / ${photos.length}` : '';
+    if (direction && !REDUCED) print.animate([
+      { opacity: 0, translate: `${direction * 22}px 0` },
+      { opacity: 1, translate: '0 0' },
+    ], { duration: 240, easing: 'ease-out' });
+  }
+
+  function step(direction) {
+    if (photos.length < 2) return;
+    index = (index + direction + photos.length) % photos.length;
+    renderPhoto(direction);
+  }
+
+  $('#momentPrevious').addEventListener('click', () => step(-1));
+  $('#momentNext').addEventListener('click', () => step(1));
+  dialog.addEventListener('keydown', (event) => {
+    if (photos.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  print.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    touchStart = { x: event.clientX, y: event.clientY };
+    print.setPointerCapture(event.pointerId);
+  });
+  print.addEventListener('pointercancel', () => { touchStart = null; });
+  print.addEventListener('pointerup', (event) => {
+    if (!touchStart) return;
+    const dx = event.clientX - touchStart.x, dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  });
+
+  CONTENT.memories.items.forEach((memory, i) => {
+    const flap = h('span', { class: 'moment-flap' });
+    const button = h('button', { type: 'button', class: 'moment-envelope', 'aria-haspopup': 'dialog', 'aria-controls': dialog.id },
+      h('span', { class: 'moment-fold', 'aria-hidden': 'true' }, flap, h('span', { class: 'moment-seal' }, svgIcon('i-heart'))),
+      h('span', { class: 'moment-label', text: fmt(memory.title) }));
+    button.addEventListener('pointerenter', () => Cat.curious(i % 2 ? 1 : -1));
+    button.addEventListener('click', async () => {
+      if (opening || dialog.open || Paper.isOpen()) return;
+      opening = true;
+      const request = navigation;
+      const unfold = !REDUCED && flap.animate([
+        { transform: 'rotateX(0)' },
+        { transform: 'rotateX(155deg)' },
+      ], { duration: 230, easing: 'ease-out', fill: 'forwards' });
+      Sound.rustle();
+      if (unfold) await unfold.finished.catch(() => {});
+      unfold && unfold.cancel();
+      opening = false;
+      if (current !== 'memories' || request !== navigation || Paper.isOpen()) return;
+      photos = memory.photos || [];
+      index = 0;
+      touchStart = null;
+      $('#momentDate').textContent = memory.date ? fmt(memory.date) : '';
+      $('#momentTitle').textContent = fmt(memory.title);
+      $('#momentNote').replaceChildren(...memory.paragraphs.map((p) => h('p', { text: fmt(p) })));
+      renderPhoto();
+      opener = button;
+      dialog.showModal();
+      contents.scrollTop = 0;
+    });
+    box.append(button);
   });
   const sec = $('#secretPrint');
   if (store.get('print') === '1') sec.classList.add('found');
@@ -1474,8 +1629,9 @@ const Game = (() => {
 /* ==========================================================================
    8. INPUT
    ========================================================================== */
-const NO_CATCH = 'button, a, input, textarea, select, summary, [role="button"], .modal, .memory';
+const NO_CATCH = 'button, a, input, textarea, select, summary, [role="button"], .modal, dialog';
 let recentClicks = [];
+let touchTap;
 
 function onMove(e) {
   const moved = Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y);
@@ -1485,23 +1641,44 @@ function onMove(e) {
   if (moved > 6) Cat.activity();
   if (e.target && e.target.id === 'petZone') Cat.stroke(moved);
 }
-addEventListener('pointermove', onMove, { passive: true });
-addEventListener('pointerdown', (e) => {
+function playAtPointer(e, target = e.target) {
   onMove(e);
   Cat.activity();
   if (current === 'intro') return;
-  const id = e.target && e.target.id;
+  const id = target?.id;
   if (id === 'noseZone') { Cat.boop(); return; }
   if (id === 'petZone') { Cat.poke(); return; }
-  if (e.button > 0 || (e.target.closest && e.target.closest(NO_CATCH))) return;
+  if (e.button > 0 || target?.closest?.(NO_CATCH)) return;
   const now = performance.now();
   recentClicks = recentClicks.filter((x) => now - x < 1000); recentClicks.push(now);
   if (recentClicks.length >= 6) { recentClicks = []; Cat.startle({ msg: '?!' }); return; }  // too many clicks: the cat is startled
   const request = navigation;
   Cat.catchAt(e.clientX, e.clientY).then((r) => Game.onCatch(r, request));
+}
+
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'touch') onMove(e);
+  if (touchTap?.id === e.pointerId && Math.hypot(e.clientX - touchTap.x, e.clientY - touchTap.y) > 12) touchTap = null;
+}, { passive: true });
+addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch') { playAtPointer(e); return; }
+  touchTap = e.isPrimary && current !== 'intro' && !e.target.closest?.(NO_CATCH) &&
+    !Paper.isOpen() && !$('dialog[open]')
+    ? { id: e.pointerId, x: e.clientX, y: e.clientY, target: e.target }
+    : null;
 });
-addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') Laser.touchEnd(); });
-addEventListener('pointercancel', () => Laser.touchEnd());
+addEventListener('pointerup', (e) => {
+  if (touchTap?.id === e.pointerId) {
+    const { x, y, target } = touchTap;
+    touchTap = null;
+    if (Math.hypot(e.clientX - x, e.clientY - y) <= 12) playAtPointer(e, target);
+  }
+  if (e.pointerType !== 'mouse') Laser.touchEnd();
+});
+addEventListener('pointercancel', (e) => {
+  if (touchTap?.id === e.pointerId) touchTap = null;
+  Laser.touchEnd();
+});
 document.documentElement.addEventListener('pointerleave', () => { ptr.visible = false; });
 addEventListener('keydown', () => Cat.activity());
 document.addEventListener('visibilitychange', () => { if (!document.hidden) Cat.activity(); });
@@ -1511,7 +1688,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) Cat.
    ========================================================================== */
 function boot() {
   $$('[data-text]').forEach((el) => { el.textContent = fmt(getPath(CONTENT, el.dataset.text) ?? ''); });
-  document.title = fmt(CONTENT.home.question);
 
   VIEWS.forEach((v) => { views[v] = document.getElementById(v); });
   renderFirstDate(); renderMemories(); renderLetters();
