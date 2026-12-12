@@ -1112,14 +1112,6 @@ body:has(#home:not([hidden])) #bubble {
   .bubble-next { min-height: 48px; }
   #catWrap,
   body:has(#story:not([hidden])) #catWrap { bottom: var(--phone-bottom); width: clamp(235px, 30vw, 350px); }
-  #catWrap::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: clamp(20px, 15%, 34px);
-    background: linear-gradient(transparent, var(--cream));
-    pointer-events: none;
-  }
   body:has(:is(#story, #reasons, #memories, #letters, #surprise):not([hidden])) #bubble {
     bottom: calc(100% - 64px);
     max-width: min(80vw, 18rem);
