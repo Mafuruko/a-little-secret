@@ -1,5 +1,7 @@
 /* The letter and its chapters */
 :root {
+  color-scheme: light;
+  color-scheme: only light;
   --cream: #f5eee4;
   --paper: #fcf7ee;
   --ink: #2d211c;
@@ -1040,6 +1042,18 @@ body:has(#home:not([hidden])) #bubble {
     width: 48px;
     height: 48px;
   }
+  .icon-btn, .icon-btn:hover { border: 0; background: transparent; }
+  .icon-btn::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #dfcbbc;
+    border-radius: 50%;
+    background: #fcf4e9;
+    box-shadow: 0 2px 7px #54333216;
+  }
+  .icon-btn svg { position: relative; width: 18px; height: 18px; }
+  .icon-btn:active::before { background: #f0dfd5; }
   :is(button, a) { touch-action: manipulation; }
   #stage,
   #stage:has(:is(#story, #reasons, #memories):not([hidden])) {
@@ -1051,8 +1065,23 @@ body:has(#home:not([hidden])) #bubble {
       calc(var(--phone-side) + env(safe-area-inset-left));
     overflow: auto;
     overscroll-behavior-y: contain;
-    scroll-padding-block: 12px;
+    scroll-padding-block: 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #cdb9ae transparent;
   }
+  #stage:is(.fade-top, .fade-bottom) {
+    --edge-mask: linear-gradient(
+      to bottom,
+      var(--top-edge-color, #000) 0,
+      #000 var(--top-edge-size, 0px),
+      #000 calc(100% - var(--bottom-edge-size, 0px)),
+      var(--bottom-edge-color, #000) 100%
+    );
+    -webkit-mask-image: var(--edge-mask);
+    mask-image: var(--edge-mask);
+  }
+  #stage.fade-top { --top-edge-color: transparent; --top-edge-size: 24px; }
+  #stage.fade-bottom { --bottom-edge-color: transparent; --bottom-edge-size: 30px; }
   body:has(:is(dialog[open], #paper:not([hidden]))) #stage { overflow: hidden; }
   #stage:has(:is(#story, #reasons, #memories, #letters, #surprise):not([hidden])) {
     z-index: 61;
@@ -1083,6 +1112,14 @@ body:has(#home:not([hidden])) #bubble {
   .bubble-next { min-height: 48px; }
   #catWrap,
   body:has(#story:not([hidden])) #catWrap { bottom: var(--phone-bottom); width: clamp(235px, 30vw, 350px); }
+  #catWrap::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: clamp(20px, 15%, 34px);
+    background: linear-gradient(transparent, var(--cream));
+    pointer-events: none;
+  }
   body:has(:is(#story, #reasons, #memories, #letters, #surprise):not([hidden])) #bubble {
     bottom: calc(100% - 64px);
     max-width: min(80vw, 18rem);
@@ -1103,15 +1140,30 @@ body:has(#home:not([hidden])) #bubble {
   }
   .chapter-nav .text-action {
     width: 100%;
-    gap: .45rem;
-    padding: .45rem .55rem;
-    border: 1px solid #d3bcb3;
-    border-radius: 6px;
-    background: var(--paper);
+    min-height: 50px;
+    gap: .55rem;
+    padding: .54rem .68rem;
+    border: 1px solid #dbc8ba;
+    border-radius: 12px;
+    background: #fcf3e9;
+    box-shadow: 0 2px 5px #4e272514;
     font-size: 1rem;
     line-height: 1.2;
   }
-  .chapter-next { justify-content: flex-end; }
+  .chapter-nav .chapter-next {
+    justify-content: flex-end;
+    border-color: #642736;
+    background: var(--wine);
+    color: #fff6eb;
+    box-shadow: 0 2px 4px #592a3933;
+  }
+  .chapter-nav .text-action:active { box-shadow: none; transform: translateY(1px); }
+  .paper-close {
+    padding-inline: .9rem;
+    border: 1px solid #dbc8ba;
+    border-radius: 9px;
+    background: #fcf3e9;
+  }
   #stage:has(#letters:not([hidden])) {
     height: calc(100dvh - var(--phone-top) - var(--cat-space));
     padding-block: 8px 10px;

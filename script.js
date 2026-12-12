@@ -1826,6 +1826,24 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) Cat.
 /* ==========================================================================
    9. BOOT
    ========================================================================== */
+function bindStageFades(stage) {
+  const phone = matchMedia('(max-width: 760px), (max-height: 540px) and (pointer: coarse)');
+  function update() {
+    const maxScroll = stage.scrollHeight - stage.clientHeight;
+    const scrollable = phone.matches && maxScroll > 1 && getComputedStyle(stage).overflowY === 'auto';
+    stage.classList.toggle('fade-top', scrollable && stage.scrollTop > 1);
+    stage.classList.toggle('fade-bottom', scrollable && stage.scrollTop < maxScroll - 1);
+  }
+  stage.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(update);
+    observer.observe(stage);
+    Object.values(views).forEach((view) => observer.observe(view));
+  }
+  update();
+}
+
 function boot() {
   $$('[data-text]').forEach((el) => { el.textContent = fmt(getPath(CONTENT, el.dataset.text) ?? ''); });
 
@@ -1859,6 +1877,7 @@ function boot() {
 
   Cat.init();
   showView(route(), true);
+  bindStageFades($('#stage'));
   let last = performance.now();
   const loop = (now) => {
     const dt = Math.min((now - last) / 1000, 1 / 20); last = now;
