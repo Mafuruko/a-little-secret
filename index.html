@@ -125,7 +125,7 @@
     <div class="scrap" id="scrap"></div>
     <nav class="chapter-nav" aria-label="Chapter navigation">
       <button class="text-action chapter-back" type="button" data-go="reasons">Back to all the reasons</button>
-      <button class="text-action chapter-next" type="button" data-go="letters">A few more letters</button>
+      <button class="text-action chapter-next" type="button" data-go="letters">The moment I knew</button>
     </nav>
     <dialog class="moment-dialog" id="momentDialog" aria-labelledby="momentTitle">
       <form class="moment-dialog-bar" method="dialog">
@@ -149,13 +149,19 @@
     </dialog>
   </section>
 
-  <!-- LETTERS -->
-  <section class="view" id="letters" aria-labelledby="letterTitle" hidden>
+  <!-- THE MOMENT I KNEW -->
+  <section class="view" id="letters" aria-labelledby="clipChapterTitle" hidden>
     <header class="view-head">
-      <h2 id="letterTitle" tabindex="-1" data-text="letters.title"></h2>
-      <p class="lead" data-text="letters.intro"></p>
+      <h2 id="clipChapterTitle" tabindex="-1" data-text="letters.title"></h2>
     </header>
-    <div class="letters" id="letterGrid"></div>
+    <div class="clip-pair" id="clipPair">
+      <div class="clip-message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+        <p data-text="letters.closing"></p>
+        <button type="button" class="text-action" id="clipStart" hidden>Play videos</button>
+        <p class="clip-error" id="clipError" role="status" hidden></p>
+      </div>
+    </div>
     <nav class="chapter-nav" aria-label="Chapter navigation">
       <button class="text-action chapter-back" type="button" data-go="memories">Back to our memories</button>
       <button class="text-action chapter-next" type="button" data-go="surprise">One last thing</button>
@@ -166,17 +172,21 @@
   <section class="view" id="surprise" aria-labelledby="surpriseTitle" hidden>
     <header class="view-head">
       <h2 id="surpriseTitle" tabindex="-1" data-text="surprise.title"></h2>
-      <p class="lead" data-text="surprise.intro"></p>
     </header>
-    <div class="play">
-      <p class="play-hint" data-text="surprise.hint"></p>
-      <div class="meter" id="meter" role="img" aria-label="Catches"></div>
-      <p class="tiny" id="meterText" aria-live="polite"></p>
-      <button class="text-action" type="button" id="laserPlay">Hold the laser still</button>
+    <div class="finale">
+      <div class="kitty-note">
+        <button class="kitty-paw" type="button" id="laserPlay" aria-label="Place the laser near Soot’s paws" aria-describedby="laserHint">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-paw"/></svg>
+        </button>
+        <p class="kitty-challenge">Play with the kitty for a secret!</p>
+        <p class="play-hint" id="laserHint" data-text="surprise.hint"></p>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <p class="tiny" id="meterText" role="status"></p>
+      <button class="text-action" type="button" id="openFinalLetter" aria-haspopup="dialog" aria-controls="paper" hidden>Read the letter again</button>
     </div>
-    <article class="reveal" id="reveal" hidden></article>
     <nav class="chapter-nav" aria-label="Chapter navigation">
-      <button class="text-action chapter-back" type="button" data-go="letters">Back to the love notes</button>
+      <button class="text-action chapter-back" type="button" data-go="letters">Back to the moment I knew</button>
       <button class="text-action chapter-next" type="button" data-go="intro">Read it all again</button>
     </nav>
   </section>

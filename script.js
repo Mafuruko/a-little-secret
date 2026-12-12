@@ -18,14 +18,21 @@
    1. CONTENT  ✎
    Everything the visitor reads lives here. Use {him} and {catName} anywhere
    in the text to insert those two values.
-   Photos: set  photo: "assets/yourfile.jpg"  on a memory. Leave it out to
-   show the caption as a scrapbook note.
+   Memories photos can set a square crop position and zoom.
    ========================================================================== */
 const DATE_PHOTOS = [
-  { photo: "assets/1st date.jpeg", alt: "Our first-date mirror selfie", position: "center top", caption: "10/10 First Date" },
-  { photo: "assets/hold-hands.jpeg", alt: "Holding hands and painting fingernails black", caption: "First time holding hands!" },
-  { photo: "assets/2nd-date.jpeg", alt: "Our second-date mirror selfie with two peace signs", position: "center 30%", caption: "2nd date was even more fun!" },
+  { photo: "assets/1st date.jpeg", alt: "Our first-date mirror selfie", position: "center top" },
+  { photo: "assets/hold-hands.jpeg", alt: "Holding hands and painting fingernails black" },
+  { photo: "assets/2nd-date.jpeg", alt: "Our second-date mirror selfie with two peace signs", position: "center 30%" },
 ];
+
+function memoryPhotos(folder, photos) {
+  return photos.map(([filename, position, zoom]) => ({
+    photo: `assets/${encodeURIComponent(folder)}/${encodeURIComponent(filename)}`,
+    position,
+    zoom,
+  }));
+}
 
 const CONTENT = {
   him: "my love",                 // ✎ his name or nickname
@@ -69,60 +76,114 @@ const CONTENT = {
   memories: {
     title: "The moments kept",
     intro: "They’re all so meaningful to me, and I cherish every single one of them.",
-    // Each envelope can hold an array of photos with photo, alt, and optional caption/position.
+    // Each envelope holds photos and a separate note in paragraphs.
     items: [
       { title: "Our first date", date: "13 November 2026", photos: DATE_PHOTOS.slice(0, 2), paragraphs: [
         "I’d liked you for so long. Finally getting to spend time with you in person made me so happy.",
         "I keep coming back to the photo of our hands. Holding yours for the first time is one of my favorite parts of that day.",
       ] },
-      { title: "The second date", photos: DATE_PHOTOS.slice(2), paragraphs: [
-        "I’m so glad there was a second date. I was already looking forward to seeing you again.",
-        "I love this photo of us. Both of us making peace signs felt like a good reason to keep it.",
+      { title: "Another Great Date!", photos: [
+        DATE_PHOTOS[2],
+        ...memoryPhotos("2nddate", [
+          ["WhatsApp Image 2026-12-11 at 00.17.34.jpeg", "62% 29%", 1.85],
+          ["WhatsApp Image 2026-12-11 at 00.17.36.jpeg", "60% 22%", 1.85],
+          ["WhatsApp Image 2026-12-11 at 00.17.42.jpeg", "60% 22%", 1.85],
+          ["WhatsApp Image 2026-12-11 at 00.17.44.jpeg", "41% 45%", 1.2],
+        ]),
+      ], paragraphs: [
+        "I never expected you to enjoy our first date, and you just ask me to play again with you, i got soo freakin' excited!",
+        "And like the way we got an upgrade to the most expensive room?? for the whole half of the day? that was amazing",
       ] },
-      { title: "Golden hour, you laughing", photos: [], paragraphs: [
-        "I love the little moments when I look over and catch you laughing.",
-        "If I could keep one thing from a moment like that, it would be the sound, too.",
+      { title: "Another PS Date", photos: memoryPhotos("anotherpsdate", [
+        ["dqwdq.jpeg", "55% 20%", 1.25],
+        ["qdwqd.jpeg", "55% 18%", 1.25],
+        ["wqdqdw.jpeg", "55% 18%", 1.25],
+      ]), paragraphs: [
+        "I guess this is our thing now. Playing games and laughing together, then locking in when things get serious. I love that!",
+        "One day I'll beat you in Naruto! But until then, I hope you keep enjoying all our dates as much as I do.",
       ] },
-      { title: "The café with the wobbly table", photos: [], paragraphs: [
-        "I like sitting across from you and getting a little too carried away with the conversation.",
-        "One of my favorite things about spending time with you is how quickly I forget to check the clock.",
+      { title: "That one Random day", photos: memoryPhotos("iflsdate", [
+        ["ads.jpeg", "50% 85%"],
+        ["adssad.jpeg", "50% 85%"],
+        ["sadasd.jpeg", "90% 50%"],
+        ["sasa.jpeg", "85% 50%"],
+        ["ssdsd.jpeg", "50% 50%"],
+        ["WhatsApp Image 2026-12-11 at 00.17.44a.jpeg", "50% 90%"],
+      ]), paragraphs: [
+        "I was so scared to go up and meet you at IFLS. I thought your friends would feel so uncomfortable meeting me haha.",
+        "But thank God I actually came over. That's when you introduced me to Limbus and yapped all day about the story. I loved listening to every single bit of it. Seeing you so passionate makes me love you even more <3",
       ] },
-      { title: "Walking home too late", photos: [], paragraphs: [
-        "There’s a part of me that always wants a few more minutes with you.",
-        "I like the quieter parts of being together, too. Even a walk feels worth keeping.",
+      { title: "Movie date", photos: memoryPhotos("moviedate", [
+        ["dadas.jpeg", "33% 50%"],
+        ["dqdqqqq.jpeg", "45% 50%"],
+        ["qdqqdqqq.jpeg", "50% 50%"],
+        ["WhatsApp Image 2026-12-11 at 00.18.07.jpeg", "52% 50%"],
+      ]), paragraphs: [
+        "I was so sad when you kept watching The Hunger Games without me! :((",
+        "Oh well, that whole series was so fun! I'm glad I watched it with you... I hope we can find another series to bond over~",
+        "And when we went to the movies... to tell you the truth, I wanted to hold your hand so bad!! But I got too embarrassed and didn't do it lol!!",
       ] },
-      { title: "Us, mostly", photos: [], paragraphs: [
-        "I want to save the little things about us. The smiles, the tangents, the times one of us says goodbye and then keeps talking.",
-        "And there’s room for more. I’m already looking forward to the next memory.",
+      { title: "Photobox", photos: memoryPhotos("photobox", [
+        ["dqdqd.jpeg", "49% 42%", 1.4],
+        ["qdqw.jpeg", "49% 42%", 1.4],
+        ["qwdqd.jpeg", "49% 42%", 1.4],
+        ["qwdwdw.jpeg", "49% 42%", 1.4],
+      ]), paragraphs: [
+        "I love taking pictures! I was so scared I'd make you uncomfortable if I asked you to take pics with me. Like, I don't know, was it too soon? But then you asked if we could go take pictures together. I hope you know how happy that made me.",
+        "I'm usually the one asking my friends to go to the photobox and stuff. For the first time, someone else was excited to take pictures with me... and it was you who asked. It means a lot to me...",
+      ] },
+      { title: "Unexpected way to feel loved!", photos: memoryPhotos("starpin", [
+        ["qdqwd.jpeg"],
+        ["qwd.jpeg"],
+        ["wqdqd.jpeg"],
+      ]), paragraphs: [
+        "Little things like having matching stuff and seeing you use the things I give you mean a lot to me... the way you wear that star pin everywhere... I've never felt so seen and loved.",
+        "Maybe it seems like nothing to you, but seeing you wear it makes me feel so special... thank you....",
       ] },
     ],
   },
 
   letters: {
-    title: "A few more letters",
-    intro: "For whenever you need me and I’m a little too far away.",
-    items: [
-      { title: "Open when you miss me", hint: "for the long days apart", paragraphs: ["Hi you.", "If you are reading this, I am probably thinking about you too. Distance is only a place, and you are always in my head.", "Go and make yourself a warm drink, and know I am counting the minutes."], sign: "Yours, {from}" },
-      { title: "Open when you need a smile", hint: "emergency cheer", paragraphs: ["Remember the time we laughed so hard we couldn't breathe? That was my favourite sound.", "You are funnier, kinder and more wonderful than you let yourself believe. Today too."], sign: "Love, {from}" },
-      { title: "Open on a rainy day", hint: "blankets recommended", paragraphs: ["Rain is just the sky giving us an excuse to stay in.", "Get under a blanket, put the kettle on, and imagine me next to you. I'll bring the snacks, the cat can bring the chaos."], sign: "Always, {from}" },
-      { title: "Open when you can't sleep", hint: "quiet hours", paragraphs: ["Close your eyes. Slow breath in, slow breath out.", "Whatever is spinning around in your head can wait until morning. I'm on your side, and so is the cat, who is probably already asleep."], sign: "Goodnight, {from}" },
+    title: "The moment I knew",
+    closing: "Somehow, these two moments were how I knew you were the perfect person for me.",
+    clips: [
+      {
+        caption: "Playing games and laughing while being dumb!!",
+        file: "WhatsApp Video 2026-12-11 at 00.17.32.mp4",
+        poster: "game-night-poster.jpg",
+      },
+      {
+        caption: "The way you handle the cat with such care",
+        file: "WhatsApp Video 2026-12-11 at 00.17.33.mp4",
+        poster: "little-cat-poster.jpg",
+        portrait: true,
+      },
     ],
   },
 
   surprise: {
     title: "One last thing",
-    intro: "{catName} has one more thing to give you.",
-    hint: "Click near {catName} or hold the laser still. Five catches will open it.",
+    hint: "Click or tap near Soot’s paws. You can also tap the paw print to place the laser. Five catches unlock the letter.",
     catches: 5,
     progressText: "{n} of {total} caught",
-    doneText: "You found it. The cat is very proud of you.",
-    revealTitle: "You found it!",
-    revealParagraphs: [
-      "I wanted to give you something that wasn't wrapped, or expensive, or breakable.",
-      "So here it is: I love you, plainly and completely, in every room and every season.",
-      "Thank you for being my person. Thank you for the cat.",
-    ],
-    voucher: "This voucher is good for one perfect evening, planned entirely by me. Redeem any time. No expiry.",
+    doneText: "5 of 5 caught",
+    letter: {
+      title: "For Daffa",
+      // Add the letter here, one string per paragraph.
+      paragraphs: [
+        "For this whole month, I've been so happy and glad to have met you. I appreciate every single moment we have together. I hope to always be there when you need me, and I hope you can always be here when I need you. I'm glad to be able to call you my home, someone I can go to when I need rest and cheering up.",
+        "I'm glad you don't mind me coming over and just sitting in silence. I'm glad you're excited about dates and all that! And I'm just so glad to have you as mine, Daffu...",
+        "I'm sorry if there are moments when I make you feel annoyed. I know I can be a lot sometimes. In truth, I have really bad anxiety, but I'm trying to work on it, I promise. But if I can be honest, I'm not that anxious when I'm with you because I just feel like I’m completely safe with you, like I can finally let my guard down. It's more that sometimes I feel like I've done something wrong or that I'm being too much, and I just end up overthinking stupid little things. I'm sorry if I do that. Sometimes I need validation to keep myself calm. I'm scared to ask for it, but somehow, you always give me so much reassurance. I feel so calm when I'm with you.",
+        "Thank you so much. You telling your friends about me makes me feel so much happier and safer. You're not secretive about any of this, about dating me, and genuinely, it makes me see you as someone who's proud and happy to be dating me. It makes me feel so special.",
+        "You never fail to make me feel seen, loved, special, and just arghhh! Everything about you always makes me feel all warm inside... I honestly don't even know what to do with myself sometimes!",
+        "I sometimes catch myself smiling at little things about you, about... us.",
+        `I still remember when you said you were infinitely proud of me, and I said I wanted you to be even more proud, and you went, "Sooo ∞+1?" I was so confused, but when I finally got it, I just felt so... damn happy, dude.`,
+        "I don't know what else to say other than thank you for being here for me.",
+        "I hope I can truly be your best boyfriend.",
+        "I love you, Daffu. ♡",
+      ],
+      sign: "",
+    },
   },
 
   secretPrint: {
@@ -191,17 +252,20 @@ const ptr = { x: innerWidth / 2, y: innerHeight * 0.4, px: innerWidth / 2, py: i
 
 const Laser = (() => {
   const el = $('#laser');
-  let caught = false, hideT = 0, touchT = 0, shown = false;
+  let caught = false, hideT = 0, touchT = 0, shown = false, placed = null;
   return {
     update(now) {
-      const on = ptr.visible && !caught;
+      const point = placed || ptr;
+      const on = (Boolean(placed) || ptr.visible) && !caught;
       if (on !== shown) { shown = on; el.classList.toggle('on', on); }
       const t = now / 1000;
       const j = REDUCED ? 0 : 0.7;   // tiny hand tremor, like a real laser pointer
       const jx = (Math.sin(t * 23) + Math.sin(t * 37.3)) * 0.5 * j;
       const jy = (Math.sin(t * 29.1) + Math.sin(t * 41)) * 0.5 * j;
-      el.style.transform = `translate(${(ptr.x + jx).toFixed(1)}px, ${(ptr.y + jy).toFixed(1)}px)`;
+      el.style.transform = `translate(${(point.x + jx).toFixed(1)}px, ${(point.y + jy).toFixed(1)}px)`;
     },
+    place(x, y) { clearTimeout(hideT); caught = false; placed = { x, y }; },
+    clearPlacement() { placed = null; },
     hide(ms) { caught = true; clearTimeout(hideT); hideT = setTimeout(() => { caught = false; }, ms); },
     touchEnd() { clearTimeout(touchT); touchT = setTimeout(() => { if (ptr.type !== 'mouse') ptr.visible = false; }, 1500); },
   };
@@ -568,15 +632,6 @@ const Cat = (() => {
     }
     end(t);
     return outcome;
-  }
-
-  function reachTo(el, o = {}) {
-    return new Promise((resolve) => {
-      const r = el.getBoundingClientRect();
-      const timer = setTimeout(resolve, 900);
-      catchAt(r.left + r.width / 2, r.top + r.height / 2, { long: true, sure: true, push: o.push, force: o.force, onContact: () => { clearTimeout(timer); resolve(); } })
-        .then(() => resolve());
-    });
   }
 
   const canReach = (cx, cy) => {
@@ -966,7 +1021,7 @@ const Cat = (() => {
   }
 
   return {
-    init, update, say, sayIntro, catchAt, reachTo, gesture, canReach, intro, wave, boop, startle, stroke, poke, affection, celebrate, curious,
+    init, update, say, sayIntro, catchAt, gesture, canReach, intro, wave, boop, startle, stroke, poke, affection, celebrate, curious,
     setSection, activity, blink, headClient, refuse, stopRefusal,
     rect: () => rect,
     isFree: () => state.name === 'idle',
@@ -1034,13 +1089,14 @@ const Paper = (() => {
   const background = [$('#stage'), $('.skip'), $('#soundToggle'), $('#petBtn'), $('#catWrap')];
   let opener = null, after = null;
   const isOpen = () => !modal.hidden;
-  function show({ title, paragraphs = [], sign = '', after: cb, from }) {
+  function show({ title, paragraphs = [], sign = '', after: cb, from, finale = false }) {
     if (isOpen()) return false;
     opener = from || document.activeElement;
     after = cb;
     titleEl.textContent = fmt(title);
     body.replaceChildren(...paragraphs.map((p) => h('p', { text: fmt(p) })));
     signEl.textContent = fmt(sign);
+    modal.classList.toggle('final-paper', finale);
     modal.hidden = false;
     paperScroll.scrollTop = 0;
     background.forEach((el) => { el.inert = true; });
@@ -1087,11 +1143,12 @@ function showView(id, initial = false, entryTransform = 'translateY(10px)') {
   }
   if (id !== 'memories' && $('#momentDialog').open) $('#momentDialog').close();
   if (id !== 'reasons' && $('#allReasons').open) $('#allReasons').close();
+  Clips.setActive(id === 'letters');
   Reasons.sync();
   Cat.setSection(id);
   if (id === 'intro') Intro.start();
   else Intro.stop();
-  if (id === 'surprise') Game.refresh();
+  if (id === 'surprise') Game.reset();
   if (initial) return;
   $('#stage').scrollTop = 0;
   window.scrollTo(0, 0);
@@ -1240,10 +1297,9 @@ function renderFirstDate() {
   const box = $('#photoBox'), prints = $('#photoPrints'), grid = $('#datePrints');
   const photos = CONTENT.story.photos;
   photos.forEach((photo, i) => {
-    const caption = h('span', { class: 'date-photo-caption', id: `date-caption-${i}`, text: fmt(photo.caption) });
     const picture = h('img', { id: `date-picture-${i}`, src: photo.photo, alt: fmt(photo.alt), decoding: 'async' });
     if (photo.position) picture.style.objectPosition = photo.position;
-    const front = h('span', { class: 'date-photo-front', 'aria-hidden': 'true' }, picture, caption);
+    const front = h('span', { class: 'date-photo-front', 'aria-hidden': 'true' }, picture);
     const back = h('span', { class: 'date-photo-back', 'aria-hidden': 'true' },
       h('span', { class: 'date-photo-paper' }, svgIcon('i-paw')));
     const card = h('button', {
@@ -1259,7 +1315,7 @@ function renderFirstDate() {
       const flipped = card.getAttribute('aria-pressed') === 'false';
       card.setAttribute('aria-pressed', String(flipped));
       front.setAttribute('aria-hidden', String(!flipped));
-      if (flipped) card.setAttribute('aria-describedby', `${picture.id} ${caption.id}`);
+      if (flipped) card.setAttribute('aria-describedby', picture.id);
       else card.removeAttribute('aria-describedby');
       Sound.rustle();
       Fx.hearts(REDUCED ? 2 : 4, r.left + r.width / 2, r.top + r.height * .42, Math.min(34, r.width / 5));
@@ -1318,7 +1374,9 @@ function renderMemories() {
   const box = $('#scrap'), dialog = $('#momentDialog'), print = $('#momentPhoto');
   const controls = $('#momentPhotoNav'), count = $('#momentPhotoCount');
   const contents = $('.moment-contents', dialog);
+  const sheet = $('.moment-sheet', dialog);
   const bar = $('.moment-dialog-bar', dialog), closeButton = $('button', bar);
+  const title = $('#momentTitle');
   let photos = [], index = 0, opening = false, touchStart, opener, backdropPressed = false;
   let closeTap;
 
@@ -1373,9 +1431,11 @@ function renderMemories() {
     const picture = photos[index];
     print.getAnimations().forEach((animation) => animation.cancel());
     if (picture) {
-      const img = h('img', { src: picture.photo, alt: fmt(picture.alt || picture.caption || '') });
-      if (picture.position) img.style.objectPosition = picture.position;
-      print.replaceChildren(img, picture.caption && h('figcaption', { text: fmt(picture.caption) }));
+      const img = h('img', { src: picture.photo, alt: picture.alt ? fmt(picture.alt) : `${title.textContent}, photo ${index + 1} of ${photos.length}` });
+      const crop = h('div', { class: 'moment-photo-crop' }, img);
+      if (picture.position) crop.style.setProperty('--photo-position', picture.position);
+      if (picture.zoom) crop.style.setProperty('--photo-zoom', picture.zoom);
+      print.replaceChildren(crop);
     } else {
       print.replaceChildren(h('div', { class: 'moment-photo-placeholder' }, svgIcon('i-heart'), 'A photo to add'));
     }
@@ -1436,7 +1496,8 @@ function renderMemories() {
       index = 0;
       touchStart = null;
       $('#momentDate').textContent = memory.date ? fmt(memory.date) : '';
-      $('#momentTitle').textContent = fmt(memory.title);
+      title.textContent = fmt(memory.title);
+      sheet.hidden = !memory.date && !memory.paragraphs.length;
       $('#momentNote').replaceChildren(...memory.paragraphs.map((p) => h('p', { text: fmt(p) })));
       renderPhoto();
       opener = button;
@@ -1544,86 +1605,165 @@ const Reasons = (() => {
   return { sync };
 })();
 
-/* ----- section: Letters ----- */
-function renderLetters() {
-  const box = $('#letterGrid');
-  let opening = false;
-  CONTENT.letters.items.forEach((L, i) => {
-    const b = h('button', { type: 'button', class: 'env' },
-      h('span', { class: 'env-label' }, h('span', { text: fmt(L.title) }), h('small', { text: fmt(L.hint || '') })));
-    b.addEventListener('click', async () => {
-      if (opening || Paper.isOpen()) return;
-      opening = true;
-      const request = navigation;
-      try {
-        await Cat.reachTo(b, { push: i % 2 ? -1 : 1 });
-        if (request !== navigation || current !== 'letters') return;
-        Sound.rustle();
-        if (Paper.show({ ...L, from: b, after: () => Cat.affection(false) })) Cat.affection(true);
-      } finally {
-        opening = false;
-      }
+/* ----- section: The moment I knew ----- */
+const Clips = (() => {
+  const pair = $('#clipPair'), retry = $('#clipStart'), error = $('#clipError');
+  const videos = [];
+  let active = false, waiting = false, playback = 0;
+
+  function start() {
+    waiting = false;
+    error.hidden = true;
+    retry.hidden = true;
+    const request = ++playback;
+    Promise.allSettled(videos.map((video) => video.play())).then((results) => {
+      if (!active || request !== playback || results.every((result) => result.status === 'fulfilled')) return;
+      videos.forEach((video) => video.pause());
+      if (videos.every((video) => !video.error)) retry.hidden = false;
     });
-    box.append(b);
-  });
-}
+  }
+
+  function autoplay() {
+    if (waiting && videos.every((video) => video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA)) start();
+  }
+
+  function render() {
+    CONTENT.letters.clips.forEach((clip, i) => {
+      const captionId = `clipCaption${i + 1}`;
+      const video = h('video', {
+        playsinline: true, muted: true, loop: true, preload: 'none', poster: `assets/videos/${clip.poster}`,
+        'aria-labelledby': captionId,
+      });
+      video.muted = true;
+      video.dataset.src = `assets/videos/${encodeURIComponent(clip.file)}`;
+      video.addEventListener('canplay', autoplay);
+      video.addEventListener('error', () => {
+        if (!active) return;
+        waiting = false;
+        videos.forEach((item) => item.pause());
+        error.textContent = 'One of the videos couldn?t load.';
+        error.hidden = false;
+      });
+      videos.push(video);
+      const print = h('figure', { class: clip.portrait ? 'clip-print portrait' : 'clip-print' },
+        h('div', { class: 'clip-frame' }, video),
+        h('figcaption', { id: captionId, text: clip.caption }));
+      if (i === 0) pair.prepend(print);
+      else pair.append(print);
+    });
+    retry.addEventListener('click', start);
+  }
+
+  function setActive(visible) {
+    if (active === visible) return;
+    active = visible;
+    waiting = visible;
+    if (visible) {
+      videos.forEach((video) => {
+        if (video.hasAttribute('src')) return;
+        video.preload = 'auto';
+        video.src = video.dataset.src;
+      });
+      autoplay();
+    } else {
+      ++playback;
+      videos.forEach((video) => {
+        video.pause();
+        video.currentTime = 0;
+      });
+      retry.hidden = true;
+      error.hidden = true;
+    }
+  }
+
+  return { render, setActive };
+})();
 
 /* ----- section: Surprise (play with the cat until it has caught the laser enough times) ----- */
 const Game = (() => {
   const need = CONTENT.surprise.catches;
-  let caught = 0, done = store.get('surprise') === '1';
+  let caught = 0, done = false;
   const meter = $('#meter');
   const play = $('#laserPlay');
+  const reread = $('#openFinalLetter'), hint = $('#laserHint');
   for (let i = 0; i < need; i++) meter.append(svgIcon('i-paw', 'p'));
-  const reveal = $('#reveal');
-  function build() {
-    const S = CONTENT.surprise;
-    if (!reveal.hidden) return;
-    reveal.replaceChildren(h('h3', { tabindex: '-1', text: fmt(S.revealTitle) }), ...S.revealParagraphs.map((p) => h('p', { text: fmt(p) })), h('p', { class: 'voucher', text: fmt(S.voucher) }));
-    reveal.hidden = false;
+  function openLetter() {
+    if (!done || current !== 'surprise') return;
+    if (Paper.show({ ...CONTENT.surprise.letter, from: reread, finale: true })) Sound.rustle();
   }
+  reread.addEventListener('click', openLetter);
+
   function refresh() {
     $$('svg', meter).forEach((s, i) => s.classList.toggle('on', i < caught || done));
     $('#meterText').textContent = done ? fmt(CONTENT.surprise.doneText) : fmt(CONTENT.surprise.progressText, { n: caught, total: need });
-    if (done) build();
-    play.hidden = done;
+    play.disabled = done;
+    hint.hidden = done;
+    reread.hidden = !done;
   }
   async function finish() {
-    const focusReveal = document.activeElement === play;
-    done = true; store.set('surprise', '1'); refresh();
-    if (focusReveal) $('h3', reveal).focus();
-    await wait(700);
-    if (current !== 'surprise') return;
-    Sound.chime(); Cat.celebrate();
-    const r = meter.getBoundingClientRect();
-    Fx.hearts(8, innerWidth / 2, r.top, 140);
+    const focusReread = document.activeElement === play;
+    done = true;
+    refresh();
+    if (focusReread) reread.focus({ preventScroll: true });
+    const request = navigation;
+    Sound.chime();
+    if (!REDUCED) await wait(420);
+    if (current !== 'surprise' || request !== navigation) return;
+    openLetter();
   }
-  function onCatch(outcome, request) {
-    if (request !== navigation || current !== 'surprise' || done || outcome !== 'hit') return;
+  function onCatch(request) {
+    if (request !== navigation || current !== 'surprise' || done) return;
     caught++;
     if (caught >= need) finish();
     else { Cat.say(`${caught} / ${need}`, 1200); refresh(); }
   }
+  const pending = [];
   let aiming = false;
-  play.addEventListener('click', async () => {
-    if (aiming || done) return;
+
+  async function place(x, y) {
+    if (done || current !== 'surprise' || pending.length >= need - caught) return;
+    pending.push({ x, y, request: navigation });
+    if (aiming) return;
     aiming = true;
-    const request = navigation, r = Cat.rect();
-    const x = r.left + r.width * .08, y = r.top + r.height * .65;
-    Object.assign(ptr, { x, y, seen: true, visible: true, type: 'keyboard', lastMove: performance.now() });
-    Cat.activity();
     try {
-      await Cat.catchAt(x, y, {
-        sure: true,
-        force: true,
-        onContact: (hit) => { if (hit) onCatch('hit', request); },
-      });
+      while (pending.length && !done) {
+        const point = pending.shift();
+        if (current !== 'surprise' || point.request !== navigation) continue;
+        Laser.place(point.x, point.y);
+        Cat.activity();
+        const outcome = await Cat.catchAt(point.x, point.y, {
+          sure: true,
+          force: true,
+          onContact: (hit) => { if (hit) onCatch(point.request); },
+        });
+        if (outcome === 'far' && current === 'surprise' && point.request === navigation) {
+          Cat.say('A little closer!', 1200);
+        }
+      }
     } finally {
-      if (ptr.type === 'keyboard') ptr.visible = false;
+      pending.length = 0;
+      Laser.clearPlacement();
       aiming = false;
     }
+  }
+  function tryPlace(x, y) {
+    if (done || current !== 'surprise') return false;
+    const r = Cat.rect();
+    place(x, Math.min(y, r.top + r.height * .97));
+    return true;
+  }
+  play.addEventListener('click', () => {
+    const r = Cat.rect();
+    place(r.left + r.width * .08, r.top + r.height * .72);
   });
-  return { refresh, onCatch };
+  function reset() {
+    pending.length = 0;
+    Laser.clearPlacement();
+    caught = 0;
+    done = false;
+    refresh();
+  }
+  return { reset, tryPlace };
 })();
 
 /* ==========================================================================
@@ -1645,15 +1785,15 @@ function playAtPointer(e, target = e.target) {
   onMove(e);
   Cat.activity();
   if (current === 'intro') return;
+  if (e.button > 0 || target?.closest?.(NO_CATCH)) return;
   const id = target?.id;
   if (id === 'noseZone') { Cat.boop(); return; }
+  if (Game.tryPlace(e.clientX, e.clientY)) return;
   if (id === 'petZone') { Cat.poke(); return; }
-  if (e.button > 0 || target?.closest?.(NO_CATCH)) return;
   const now = performance.now();
   recentClicks = recentClicks.filter((x) => now - x < 1000); recentClicks.push(now);
   if (recentClicks.length >= 6) { recentClicks = []; Cat.startle({ msg: '?!' }); return; }  // too many clicks: the cat is startled
-  const request = navigation;
-  Cat.catchAt(e.clientX, e.clientY).then((r) => Game.onCatch(r, request));
+  Cat.catchAt(e.clientX, e.clientY);
 }
 
 addEventListener('pointermove', (e) => {
@@ -1690,7 +1830,7 @@ function boot() {
   $$('[data-text]').forEach((el) => { el.textContent = fmt(getPath(CONTENT, el.dataset.text) ?? ''); });
 
   VIEWS.forEach((v) => { views[v] = document.getElementById(v); });
-  renderFirstDate(); renderMemories(); renderLetters();
+  renderFirstDate(); renderMemories(); Clips.render();
   bindOpeningQuestion();
   $$('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go, b)));
   $('.skip').addEventListener('click', (event) => { event.preventDefault(); $('#stage').focus(); });
