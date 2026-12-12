@@ -324,7 +324,9 @@ body:has(#intro:not([hidden])) :is(#soundToggle, #petBtn) { display: none; }
 .date-photo-front, .date-photo-back {
   display: grid;
   grid-area: 1 / 1;
-  padding: 8px 8px 16px;
+  grid-template-rows: auto 1fr;
+  gap: .55rem;
+  padding: 8px 8px 10px;
   border: 1px solid #d8cbbd;
   background: #fffcf4;
   box-shadow: 0 6px 14px rgba(62, 40, 34, .14);
@@ -341,6 +343,14 @@ body:has(#intro:not([hidden])) :is(#soundToggle, #petBtn) { display: none; }
   border: 1px solid #e1d2c8;
 }
 .date-photo-paper svg { width: 25%; max-width: 28px; fill: #a56574; transform: rotate(-12deg); }
+.date-photo-caption {
+  align-self: center;
+  color: var(--wine);
+  font-size: clamp(.83rem, 1.4vw, 1.05rem);
+  font-style: italic;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 body:has(#memories:not([hidden])) {
   overflow: hidden;
 }
@@ -1179,6 +1189,7 @@ body:has(#home:not([hidden])) #bubble {
     padding-inline: 8px;
   }
   .date-prints .date-photo { width: min(76%, 260px); margin-block-start: 0; scroll-margin-block: 12px; }
+  .date-photo-caption { font-size: 1rem; }
   .date-photo:first-child { justify-self: start; margin-inline-start: calc(6% + var(--position-offset, 0%)); }
   .date-photo:nth-child(2) { justify-self: end; margin-inline-end: calc(4% + var(--position-offset, 0%)); }
   .date-photo:nth-child(3) { justify-self: start; margin-inline-start: calc(14% + var(--position-offset, 0%)); }

@@ -21,9 +21,9 @@
    Memories photos can set a square crop position and zoom.
    ========================================================================== */
 const DATE_PHOTOS = [
-  { photo: "assets/1st date.jpeg", alt: "Our first-date mirror selfie", position: "center top" },
-  { photo: "assets/hold-hands.jpeg", alt: "Holding hands and painting fingernails black" },
-  { photo: "assets/2nd-date.jpeg", alt: "Our second-date mirror selfie with two peace signs", position: "center 30%" },
+  { photo: "assets/1st date.jpeg", alt: "Our first-date mirror selfie", position: "center top", caption: "10/10 First Date" },
+  { photo: "assets/hold-hands.jpeg", alt: "Holding hands and painting fingernails black", caption: "First time holding hands!" },
+  { photo: "assets/2nd-date.jpeg", alt: "Our second-date mirror selfie with two peace signs", position: "center 30%", caption: "2nd date was even more fun!" },
 ];
 
 function memoryPhotos(folder, photos) {
@@ -1298,8 +1298,9 @@ function renderFirstDate() {
   const photos = CONTENT.story.photos;
   photos.forEach((photo, i) => {
     const picture = h('img', { id: `date-picture-${i}`, src: photo.photo, alt: fmt(photo.alt), decoding: 'async' });
+    const caption = h('span', { class: 'date-photo-caption', id: `date-caption-${i}`, text: fmt(photo.caption) });
     if (photo.position) picture.style.objectPosition = photo.position;
-    const front = h('span', { class: 'date-photo-front', 'aria-hidden': 'true' }, picture);
+    const front = h('span', { class: 'date-photo-front', 'aria-hidden': 'true' }, picture, caption);
     const back = h('span', { class: 'date-photo-back', 'aria-hidden': 'true' },
       h('span', { class: 'date-photo-paper' }, svgIcon('i-paw')));
     const card = h('button', {
@@ -1315,7 +1316,7 @@ function renderFirstDate() {
       const flipped = card.getAttribute('aria-pressed') === 'false';
       card.setAttribute('aria-pressed', String(flipped));
       front.setAttribute('aria-hidden', String(!flipped));
-      if (flipped) card.setAttribute('aria-describedby', picture.id);
+      if (flipped) card.setAttribute('aria-describedby', `${picture.id} ${caption.id}`);
       else card.removeAttribute('aria-describedby');
       Sound.rustle();
       Fx.hearts(REDUCED ? 2 : 4, r.left + r.width / 2, r.top + r.height * .42, Math.min(34, r.width / 5));
